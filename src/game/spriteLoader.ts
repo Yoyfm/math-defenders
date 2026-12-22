@@ -22,11 +22,11 @@ export function getSpriteBank(): SpriteBank {
     cachedBank = {
       hero: loadImg('assets/hero.png'),
       monsters: {
-        slime: loadImg('assets/monster-slime.svg'),
-        goblin: loadImg('assets/monster-goblin.svg'),
-        golem: loadImg('assets/monster-golem.svg'),
-        bat: loadImg('assets/monster-bat.svg'),
-        boss: loadImg('assets/monster-boss.svg'),
+        slime: loadImg('assets/monster-slime.png'),   // Pocong (hopping!)
+        goblin: loadImg('assets/monster-goblin.png'), // Tuyul (running!)
+        golem: loadImg('assets/monster-golem.png'),   // Genderuwo (stomping!)
+        bat: loadImg('assets/monster-bat.png'),       // Kuyang (hovering!)
+        boss: loadImg('assets/monster-boss.png'),     // Final Boss Raja Genderuwo!
       },
       backgrounds: [
         loadImg('assets/bg-crystal.svg'),

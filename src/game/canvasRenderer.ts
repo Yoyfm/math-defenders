@@ -138,7 +138,7 @@ export function createBossMonster(x = 0.94): MonsterEntity {
     alive: true,
     targeted: false,
     seed: Math.random() * 10,
-    scale: 1.52,
+    scale: 1.72,
     spawnAnim: 0,
   };
 }
@@ -326,10 +326,12 @@ function drawMonsterSprite(
   let tilt = 0;
 
   if (monster.kind === 'slime') {
-    const hop = Math.abs(Math.sin(t * 4.8));
-    bobY = -hop * size * 0.18;
-    stretchY = 0.88 + hop * 0.22;
-    stretchX = 1.12 - hop * 0.16;
+    // Pocong bouncy hop!
+    const hop = Math.abs(Math.sin(t * 4.6));
+    bobY = -hop * size * 0.25;
+    stretchY = 0.86 + hop * 0.24;
+    stretchX = 1.14 - hop * 0.18;
+    tilt = Math.sin(t * 4.6) * 0.08;
   } else if (monster.kind === 'goblin') {
     const stride = Math.sin(t * 8);
     bobY = -Math.abs(stride) * size * 0.08;
