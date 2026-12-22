@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/lobby.tsx","./src/components/playerlane.tsx","./src/components/victoryscreen.tsx","./src/game/biomes.ts","./src/game/canvasrenderer.ts","./src/game/spriteloader.ts","./src/utils/audio.ts","./src/utils/mathgenerator.ts"],"version":"5.9.3"}

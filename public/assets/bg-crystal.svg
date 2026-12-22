@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04122b"/>
+      <stop offset="50%" stop-color="#0a2e5c"/>
+      <stop offset="100%" stop-color="#136f9c"/>
+    </linearGradient>
+    <radialGradient id="cMoon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="16%" stop-color="#0e7490"/>
+      <stop offset="55%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#061936"/>
+    </linearGradient>
+    <linearGradient id="cMush" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="450" fill="url(#cSky)"/>
+  <!-- Moon Halo -->
+  <circle cx="445" cy="95" r="115" fill="url(#cMoon)" opacity="0.65"/>
+  <circle cx="445" cy="95" r="36" fill="#e0f2fe"/>
+
+  <!-- Far Mystic Mountains & Silhouetted Trees -->
+  <path d="M0 310 Q90 210 180 265 Q280 180 390 250 Q500 190 600 255 L600 450 L0 450 Z" fill="#082447"/>
+  <path d="M0 330 Q140 255 270 300 Q410 245 600 295 L600 450 L0 450 Z" fill="#0c3a66"/>
+
+  <!-- Giant Twisted Ancient Crystal Trees -->
+  <g opacity="0.88">
+    <path d="M40 365 C55 280, 48 180, 15 110 C50 130, 82 180, 96 240 C122 180, 165 135, 200 120 C162 175, 134 250, 128 365 Z" fill="#0b4f7a"/>
+    <path d="M455 365 C460 270, 440 190, 405 135 C445 150, 480 190, 498 245 C520 195, 558 150, 595 130 C562 195, 540 270, 540 365 Z" fill="#0b4f7a"/>
+    <!-- Glowing Canopy Blobs -->
+    <ellipse cx="95" cy="120" rx="115" ry="62" fill="#0ea5e9" opacity="0.35"/>
+    <ellipse cx="500" cy="135" rx="115" ry="65" fill="#38bdf8" opacity="0.32"/>
+  </g>
+
+  <!-- Glowing Crystal Spires -->
+  <g>
+    <polygon points="175,355 202,225 228,355" fill="#38bdf8" opacity="0.72"/>
+    <polygon points="202,225 216,355 228,355" fill="#bae6fd" opacity="0.65"/>
+    <polygon points="348,355 370,250 392,355" fill="#22d3ee" opacity="0.7"/>
+    <polygon points="370,250 382,355 392,355" fill="#e0f2fe" opacity="0.65"/>
+  </g>
+
+  <!-- Giant Glowing Mushrooms (just like the reference forest!) -->
+  <g>
+    <rect x="255" y="315" width="22" height="55" rx="8" fill="#bae6fd"/>
+    <path d="M220 322 C222 278, 308 278, 310 322 Z" fill="url(#cMush)"/>
+    <circle cx="246" cy="302" r="7" fill="#e0f2fe" opacity="0.85"/>
+    <circle cx="276" cy="296" r="9" fill="#e0f2fe" opacity="0.85"/>
+    <circle cx="292" cy="312" r="5" fill="#e0f2fe" opacity="0.8"/>
+
+    <rect x="405" y="330" width="16" height="40" rx="6" fill="#bae6fd"/>
+    <path d="M380 335 C382 304, 444 304, 446 335 Z" fill="#a855f7"/>
+    <circle cx="404" cy="320" r="6" fill="#f5d0fe" opacity="0.85"/>
+    <circle cx="426" cy="324" r="5" fill="#f5d0fe" opacity="0.8"/>
+  </g>
+
+  <!-- Misty Glade Glow -->
+  <rect x="0" y="315" width="600" height="55" fill="#38bdf8" opacity="0.16"/>
+
+  <!-- Foreground Battle Ground Path (bottom 20%) -->
+  <rect x="0" y="360" width="600" height="90" fill="url(#cGround)"/>
+  <path d="M0 364 Q150 354 300 364 Q450 374 600 362 L600 378 L0 378 Z" fill="#67e8f9" opacity="0.55"/>
+  <!-- Pebbles on path -->
+  <ellipse cx="110" cy="405" rx="22" ry="6" fill="#082f49" opacity="0.45"/>
+  <ellipse cx="320" cy="415" rx="28" ry="7" fill="#082f49" opacity="0.45"/>
+  <ellipse cx="490" cy="400" rx="24" ry="6" fill="#082f49" opacity="0.45"/>
+</svg>

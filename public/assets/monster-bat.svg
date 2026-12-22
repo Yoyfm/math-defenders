@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="batBody" cx="0.4" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <linearGradient id="batWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="wingInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Scalloped Demon Wing -->
+  <g stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round">
+    <path d="M92 124 C56 70, 14 78, 12 120 C32 114, 42 128, 42 146 C58 134, 70 146, 72 162 C84 148, 92 142, 98 138 Z" fill="url(#batWing)"/>
+    <path d="M84 128 C60 94, 32 96, 26 116 C44 114, 52 126, 54 138 C66 130, 76 136, 84 128 Z" fill="url(#wingInner)" stroke-width="3"/>
+  </g>
+
+  <!-- Right Scalloped Demon Wing -->
+  <g stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round">
+    <path d="M164 124 C200 70, 242 78, 244 120 C224 114, 214 128, 214 146 C198 134, 186 146, 184 162 C172 148, 164 142, 158 138 Z" fill="url(#batWing)"/>
+    <path d="M172 128 C196 94, 224 96, 230 116 C212 114, 204 126, 202 138 C190 130, 180 136, 172 128 Z" fill="url(#wingInner)" stroke-width="3"/>
+  </g>
+
+  <!-- Cute Pointed Tail -->
+  <path d="M166 176 C194 188, 204 170, 216 174" fill="none" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="228,166 218,186 206,170" fill="#ec4899" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Cute Curved Horns / Ears -->
+  <g stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round">
+    <path d="M90 88 C74 52, 94 34, 114 68 Z" fill="#581c87"/>
+    <path d="M162 88 C178 52, 158 34, 138 68 Z" fill="#581c87"/>
+    <path d="M94 82 C88 62, 96 54, 106 72 Z" fill="#f472b6" stroke-width="2.5"/>
+    <path d="M158 82 C164 62, 156 54, 146 72 Z" fill="#f472b6" stroke-width="2.5"/>
+  </g>
+
+  <!-- Round Chibi Shadow Imp Body -->
+  <ellipse cx="126" cy="134" rx="54" ry="52" fill="url(#batBody)" stroke="#0f172a" stroke-width="6"/>
+  <!-- Belly sheen -->
+  <ellipse cx="118" cy="158" rx="28" ry="18" fill="#a855f7" opacity="0.45"/>
+
+  <!-- Glowing Pink-Crimson Eyes (facing LEFT) -->
+  <g>
+    <ellipse cx="100" cy="126" rx="14" ry="16" fill="#0f172a"/>
+    <ellipse cx="138" cy="126" rx="14" ry="16" fill="#0f172a"/>
+    <circle cx="98" cy="126" r="8.5" fill="#fb7185"/>
+    <circle cx="136" cy="126" r="8.5" fill="#fb7185"/>
+    <circle cx="95" cy="122" r="3.5" fill="#ffffff"/>
+    <circle cx="133" cy="122" r="3.5" fill="#ffffff"/>
+
+    <!-- Mischievous Fang Smile -->
+    <path d="M96 152 Q116 164 136 152" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="104,154 109,165 114,156" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="122,156 127,165 132,154" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+</svg>

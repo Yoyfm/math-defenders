@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="stoneLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="55%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="stoneDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="runeCore" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Chunky Stone Feet -->
+  <g stroke="#0f172a" stroke-width="6" stroke-linejoin="round">
+    <rect x="82" y="196" width="38" height="36" rx="10" fill="url(#stoneDark)"/>
+    <rect x="138" y="196" width="38" height="36" rx="10" fill="url(#stoneDark)"/>
+  </g>
+
+  <!-- Back Arm -->
+  <rect x="174" y="128" width="34" height="66" rx="14" fill="url(#stoneDark)" stroke="#0f172a" stroke-width="6"/>
+
+  <!-- Sturdy Stone Torso -->
+  <rect x="74" y="114" width="108" height="92" rx="24" fill="url(#stoneLight)" stroke="#0f172a" stroke-width="6"/>
+  <!-- Moss accent on shoulder -->
+  <path d="M142 116 C158 112, 174 122, 178 136 C164 138, 152 132, 142 116 Z" fill="#22c55e" stroke="#0f172a" stroke-width="4"/>
+
+  <!-- Glowing Orange Rune Core on Chest -->
+  <circle cx="118" cy="162" r="32" fill="url(#runeCore)"/>
+  <polygon points="118,138 138,162 118,186 98,162" fill="#f97316" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="118,148 128,162 118,176 108,162" fill="#fef08a"/>
+
+  <!-- Big Chibi Armored Stone Head (facing LEFT) -->
+  <rect x="70" y="38" width="114" height="86" rx="26" fill="url(#stoneLight)" stroke="#0f172a" stroke-width="6"/>
+  <!-- Crack detail -->
+  <path d="M148 40 L142 58 L154 66" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute stone horn crest -->
+  <polygon points="118,22 136,42 104,42" fill="#94a3b8" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Dark Visor Slit + Glowing Amber Eyes -->
+  <rect x="78" y="70" width="76" height="28" rx="12" fill="#0f172a"/>
+  <rect x="88" y="77" width="22" height="14" rx="5" fill="#facc15"/>
+  <rect x="122" y="77" width="22" height="14" rx="5" fill="#facc15"/>
+  <circle cx="95" cy="82" r="3" fill="#ffffff"/>
+  <circle cx="129" cy="82" r="3" fill="#ffffff"/>
+
+  <!-- Front Heavy Stone Fist (facing LEFT) -->
+  <rect x="44" y="132" width="38" height="62" rx="15" fill="url(#stoneLight)" stroke="#0f172a" stroke-width="6"/>
+  <line x1="50" y1="170" x2="76" y2="170" stroke="#0f172a" stroke-width="4"/>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#170830"/>
+      <stop offset="50%" stop-color="#4c1d95"/>
+      <stop offset="100%" stop-color="#a21caf"/>
+    </linearGradient>
+    <radialGradient id="tMoon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fdf4ff"/>
+      <stop offset="40%" stop-color="#e879f9" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#7e22ce" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d946ef"/>
+      <stop offset="18%" stop-color="#7e22ce"/>
+      <stop offset="60%" stop-color="#3b0764"/>
+      <stop offset="100%" stop-color="#180529"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="450" fill="url(#tSky)"/>
+
+  <!-- Twilight Moon Glow -->
+  <circle cx="435" cy="95" r="120" fill="url(#tMoon)"/>
+  <circle cx="435" cy="95" r="38" fill="#fae8ff"/>
+  <circle cx="450" cy="86" r="32" fill="#3b1566" opacity="0.72"/>
+
+  <!-- Far & Mid Twilight Hills -->
+  <path d="M0 300 Q120 225 250 280 Q410 215 600 270 L600 450 L0 450 Z" fill="#2e1065"/>
+  <path d="M0 335 Q180 265 340 315 Q485 268 600 318 L600 450 L0 450 Z" fill="#4c1d95"/>
+
+  <!-- Glowing Amethyst Willow Trees & Hanging Fairy Lanterns -->
+  <g>
+    <path d="M48 365 C55 270, 48 180, 26 110 L82 110 C98 185, 108 270, 114 365 Z" fill="#3b0764"/>
+    <path d="M482 365 C490 270, 500 185, 518 110 L574 110 C556 185, 550 270, 556 365 Z" fill="#3b0764"/>
+    <ellipse cx="100" cy="115" rx="110" ry="68" fill="#a855f7" opacity="0.82"/>
+    <ellipse cx="170" cy="145" rx="68" ry="44" fill="#d946ef" opacity="0.72"/>
+    <ellipse cx="505" cy="118" rx="112" ry="68" fill="#a855f7" opacity="0.82"/>
+    <ellipse cx="435" cy="148" rx="65" ry="44" fill="#d946ef" opacity="0.72"/>
+    <!-- Hanging Fairy Lanterns -->
+    <line x1="150" y1="168" x2="150" y2="225" stroke="#f0abfc" stroke-width="2"/>
+    <circle cx="150" cy="230" r="10" fill="#fef08a"/>
+    <line x1="450" y1="172" x2="450" y2="232" stroke="#f0abfc" stroke-width="2"/>
+    <circle cx="450" cy="238" r="10" fill="#fef08a"/>
+    <line x1="295" y1="220" x2="295" y2="275" stroke="#f0abfc" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="295" cy="280" r="7" fill="#f5d0fe" opacity="0.85"/>
+  </g>
+
+  <!-- Glowing Crystal Clusters -->
+  <polygon points="210,362 232,282 252,362" fill="#e879f9" opacity="0.78"/>
+  <polygon points="362,362 380,294 398,362" fill="#c084fc" opacity="0.78"/>
+
+  <!-- Foreground Violet Moss Path -->
+  <rect x="0" y="360" width="600" height="90" fill="url(#tGround)"/>
+  <path d="M0 364 Q150 355 300 365 Q450 374 600 362 L600 378 L0 378 Z" fill="#f0abfc" opacity="0.62"/>
+  <ellipse cx="145" cy="408" rx="24" ry="6" fill="#1e0538" opacity="0.45"/>
+  <ellipse cx="435" cy="412" rx="30" ry="7" fill="#1e0538" opacity="0.45"/>
+</svg>

@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #090d1a;
+    color: #f8fafc;
+  }
+
+  * {
+    box-sizing: border-box;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Tactile 3D Numpad Buttons */
+.numpad-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  font-weight: 800;
+  transition: transform 60ms ease, box-shadow 60ms ease, filter 80ms ease;
+  cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 5px 0 var(--btn-shadow, #1e293b),
+    0 8px 14px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  touch-action: none;
+}
+
+.numpad-btn.is-pressed,
+.numpad-btn:active {
+  transform: translateY(4px) scale(0.97);
+  box-shadow:
+    0 1px 0 var(--btn-shadow, #1e293b),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 2px 6px rgba(0, 0, 0, 0.28);
+  filter: brightness(1.12);
+}
+
+/* Subtle glossy highlight on buttons */
+.numpad-btn::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  right: 6px;
+  height: 36%;
+  border-radius: 10px 10px 50% 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* Wrong answer horizontal shake */
+@keyframes input-shake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-10px); }
+  30% { transform: translateX(10px); }
+  45% { transform: translateX(-8px); }
+  60% { transform: translateX(8px); }
+  75% { transform: translateX(-4px); }
+  90% { transform: translateX(4px); }
+}
+
+.animate-input-shake {
+  animation: input-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Heart shatter pop */
+@keyframes heart-shatter {
+  0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+  25% { transform: scale(1.45) rotate(-12deg); opacity: 1; filter: brightness(2); }
+  55% { transform: scale(1.2) rotate(14deg); opacity: 0.7; }
+  100% { transform: scale(0.3) rotate(30deg); opacity: 0; }
+}
+
+.animate-heart-shatter {
+  animation: heart-shatter 0.45s ease-out forwards;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: float-slow 3s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes combo-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.animate-combo-pulse {
+  animation: combo-pulse 0.7s ease-in-out infinite;
+}
+
+@keyframes damage-vignette {
+  0% { opacity: 0.75; }
+  100% { opacity: 0; }
+}
+
+.animate-damage-vignette {
+  animation: damage-vignette 0.45s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0.85;
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  animation: confetti-fall linear infinite;
+}
+
+@keyframes title-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-title-shimmer {
+  background-size: 200% 200%;
+  animation: title-shimmer 4s ease infinite;
+}
+
+/* Futuristic Cyber-Fantasy HUD Styles for Lobby */
+.cyber-bg {
+  background:
+    radial-gradient(circle at 18% 15%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(139, 92, 246, 0.14) 0%, transparent 48%),
+    linear-gradient(160deg, #060e1f 0%, #0a1830 48%, #071124 100%);
+}
+
+.cyber-hex-pattern {
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(30deg, rgba(56, 189, 248, 0.035) 12%, transparent 12.5%, transparent 87%, rgba(56, 189, 248, 0.035) 87.5%, rgba(56, 189, 248, 0.035)),
+    linear-gradient(150deg, rgba(56, 189, 248, 0.035) 12%, transparent 12.5%, transparent 87%, rgba(56, 189, 248, 0.035) 87.5%, rgba(56, 189, 248, 0.035));
+  background-size: 28px 28px, 48px 84px, 48px 84px;
+}
+
+.cyber-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 30, 56, 0.84) 0%, rgba(8, 19, 38, 0.9) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.34);
+  box-shadow:
+    inset 0 0 24px rgba(14, 165, 233, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+  clip-path: polygon(
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px),
+    0 14px
+  );
+}
+
+.cyber-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(24, 46, 78, 0.65) 0%, rgba(14, 29, 52, 0.78) 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  transition: transform 90ms ease, border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+.cyber-card-cyan {
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.34) 0%, rgba(2, 132, 199, 0.45) 100%);
+  border-color: #38bdf8;
+  box-shadow:
+    inset 0 0 22px rgba(56, 189, 248, 0.42),
+    0 0 22px rgba(56, 189, 248, 0.45);
+}
+
+.cyber-card-emerald {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.34) 0%, rgba(5, 150, 105, 0.45) 100%);
+  border-color: #34d399;
+  box-shadow:
+    inset 0 0 22px rgba(52, 211, 153, 0.42),
+    0 0 22px rgba(52, 211, 153, 0.42);
+}
+
+.cyber-card-amber {
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.32) 0%, rgba(180, 83, 9, 0.44) 100%);
+  border-color: #fbbf24;
+  box-shadow:
+    inset 0 0 22px rgba(251, 191, 36, 0.36),
+    0 0 22px rgba(245, 158, 11, 0.38);
+}
+
+.cyber-card-crimson {
+  background: linear-gradient(180deg, rgba(239, 68, 68, 0.32) 0%, rgba(185, 28, 28, 0.46) 100%);
+  border-color: #f87171;
+  box-shadow:
+    inset 0 0 22px rgba(248, 113, 113, 0.38),
+    0 0 22px rgba(239, 68, 68, 0.42);
+}
+
+.cyber-card-violet {
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.34) 0%, rgba(109, 40, 217, 0.48) 100%);
+  border-color: #c084fc;
+  box-shadow:
+    inset 0 0 22px rgba(192, 132, 252, 0.42),
+    0 0 22px rgba(168, 85, 247, 0.45);
+}
+
+.cyber-cta {
+  position: relative;
+  background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 48%, #0f766e 100%);
+  border: 2px solid #99f6e4;
+  box-shadow:
+    0 0 28px rgba(45, 212, 191, 0.55),
+    inset 0 2px 12px rgba(255, 255, 255, 0.42);
+  clip-path: polygon(
+    18px 0,
+    calc(100% - 18px) 0,
+    100% 50%,
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0 50%
+  );
+  transition: transform 80ms ease, filter 100ms ease;
+}
+
+.cyber-cta:active {
+  transform: scale(0.97);
+  filter: brightness(1.12);
+}
+
+/* Allow text selection inside editable school name input */
+input.allow-select {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  touch-action: auto !important;
+}

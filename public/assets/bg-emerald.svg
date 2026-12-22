@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="eSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#063326"/>
+      <stop offset="48%" stop-color="#0d6e52"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="eSun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#fde047" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="18%" stop-color="#16a34a"/>
+      <stop offset="60%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="450" fill="url(#eSky)"/>
+
+  <!-- Warm Sunbeams -->
+  <circle cx="430" cy="85" r="130" fill="url(#eSun)"/>
+  <polygon points="360,0 445,0 260,365 160,365" fill="#fef08a" opacity="0.1"/>
+  <polygon points="470,0 545,0 420,365 340,365" fill="#fef08a" opacity="0.09"/>
+
+  <!-- Rolling Emerald Hills -->
+  <path d="M0 300 Q130 215 260 275 Q420 205 600 265 L600 450 L0 450 Z" fill="#094534"/>
+  <path d="M0 330 Q180 265 340 310 Q480 270 600 315 L600 450 L0 450 Z" fill="#0f5e45"/>
+
+  <!-- Giant Ancient Golden-Bark Fantasy Trees -->
+  <g>
+    <path d="M35 365 C48 265, 38 175, 10 95 L72 95 C92 170, 108 265, 118 365 Z" fill="#78350f"/>
+    <path d="M46 365 C55 270, 52 185, 36 115 L52 115 C68 185, 76 270, 82 365 Z" fill="#b45309" opacity="0.7"/>
+    <path d="M475 365 C485 260, 490 170, 512 90 L578 90 C556 175, 550 265, 558 365 Z" fill="#78350f"/>
+    <!-- Lush Layered Canopy -->
+    <circle cx="85" cy="95" r="95" fill="#10b981"/>
+    <circle cx="170" cy="115" r="70" fill="#34d399" opacity="0.88"/>
+    <circle cx="515" cy="100" r="98" fill="#10b981"/>
+    <circle cx="430" cy="122" r="68" fill="#34d399" opacity="0.85"/>
+  </g>
+
+  <!-- Midground Bushes & Glowing Fairy Flowers -->
+  <g>
+    <ellipse cx="185" cy="350" rx="68" ry="34" fill="#15803d"/>
+    <ellipse cx="320" cy="352" rx="75" ry="30" fill="#16a34a"/>
+    <ellipse cx="445" cy="350" rx="64" ry="32" fill="#15803d"/>
+    <circle cx="165" cy="340" r="6" fill="#fef08a"/>
+    <circle cx="205" cy="345" r="5" fill="#f472b6"/>
+    <circle cx="315" cy="340" r="6" fill="#fef08a"/>
+    <circle cx="430" cy="342" r="6" fill="#38bdf8"/>
+  </g>
+
+  <!-- Foreground Grassy Path -->
+  <rect x="0" y="360" width="600" height="90" fill="url(#eGround)"/>
+  <path d="M0 364 Q150 355 300 365 Q450 374 600 362 L600 378 L0 378 Z" fill="#86efac" opacity="0.65"/>
+  <ellipse cx="150" cy="408" rx="28" ry="7" fill="#052e16" opacity="0.38"/>
+  <ellipse cx="410" cy="412" rx="34" ry="7" fill="#052e16" opacity="0.38"/>
+</svg>

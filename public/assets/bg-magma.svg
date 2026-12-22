@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#220909"/>
+      <stop offset="48%" stop-color="#6b1a12"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <radialGradient id="mSun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="40%" stop-color="#fb923c" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="18%" stop-color="#c2410c"/>
+      <stop offset="58%" stop-color="#451a03"/>
+      <stop offset="100%" stop-color="#1f0805"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="450" fill="url(#mSky)"/>
+
+  <!-- Warm Golden Magma Glow -->
+  <circle cx="430" cy="115" r="135" fill="url(#mSun)"/>
+  <circle cx="430" cy="115" r="36" fill="#fef08a" opacity="0.88"/>
+
+  <!-- Stylized Volcanic Peaks -->
+  <polygon points="0,330 110,165 225,330" fill="#3b0f0c"/>
+  <polygon points="180,330 310,145 440,330" fill="#4c1410"/>
+  <polygon points="390,330 515,175 600,295 600,330" fill="#3b0f0c"/>
+
+  <!-- Dramatic Obsidian Cavern Arches -->
+  <path d="M0 365 L0 90 C65 110, 115 170, 130 365 Z" fill="#290c0a"/>
+  <path d="M600 365 L600 85 C530 105, 480 175, 468 365 Z" fill="#290c0a"/>
+
+  <!-- Glowing Amber & Gold Crystal Spires -->
+  <g>
+    <polygon points="155,362 182,238 212,362" fill="#f97316"/>
+    <polygon points="182,238 198,362 212,362" fill="#fde047" opacity="0.72"/>
+    <polygon points="365,362 390,256 416,362" fill="#fb923c"/>
+    <polygon points="390,256 404,362 416,362" fill="#fef08a" opacity="0.72"/>
+    <polygon points="270,362 288,295 306,362" fill="#f59e0b" opacity="0.85"/>
+  </g>
+
+  <!-- Distant Glowing Lava Stream -->
+  <path d="M120 345 Q260 328 380 348 Q470 358 550 342 L550 362 L120 362 Z" fill="#facc15" opacity="0.35"/>
+
+  <!-- Foreground Stylized Stone Path -->
+  <rect x="0" y="360" width="600" height="90" fill="url(#mGround)"/>
+  <path d="M0 364 Q150 355 300 365 Q450 374 600 362 L600 378 L0 378 Z" fill="#fde047" opacity="0.62"/>
+  <ellipse cx="145" cy="408" rx="26" ry="6" fill="#260a06" opacity="0.45"/>
+  <ellipse cx="425" cy="412" rx="32" ry="7" fill="#260a06" opacity="0.45"/>
+</svg>

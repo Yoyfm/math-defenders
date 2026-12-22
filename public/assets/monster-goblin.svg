@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="hoodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="cloakGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="scarfGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tiny Boots -->
+  <g stroke="#0f172a" stroke-width="5" stroke-linejoin="round">
+    <ellipse cx="106" cy="224" rx="15" ry="10" fill="#1e293b"/>
+    <ellipse cx="144" cy="224" rx="15" ry="10" fill="#1e293b"/>
+  </g>
+
+  <!-- Cloak Body -->
+  <path d="M92 146 L162 146 L180 214 C156 226, 98 226, 78 214 Z" fill="url(#cloakGrad)" stroke="#0f172a" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Flowing Violet Scarf -->
+  <g stroke="#0f172a" stroke-width="5" stroke-linejoin="round">
+    <path d="M148 148 C182 148, 208 164, 212 186 C192 188, 174 178, 152 168 Z" fill="url(#scarfGrad)"/>
+    <rect x="86" y="140" width="84" height="20" rx="10" fill="url(#scarfGrad)"/>
+  </g>
+
+  <!-- Oversized Chibi Rogue Hood (facing LEFT) -->
+  <path d="M62 114 C60 62, 100 32, 148 40 C186 46, 204 78, 198 118 C196 138, 186 154, 168 156 L82 154 C68 150, 62 134, 62 114 Z" fill="url(#hoodGrad)" stroke="#0f172a" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Pointy back hood tail -->
+  <path d="M174 52 C196 48, 214 66, 208 88 C196 82, 188 84, 184 92 Z" fill="#334155" stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Deep Shadow Face Opening -->
+  <ellipse cx="114" cy="112" rx="40" ry="36" fill="#090d1a" stroke="#0f172a" stroke-width="5"/>
+
+  <!-- Glowing Golden Eyes Peeking Out -->
+  <g>
+    <path d="M84 106 Q98 96 108 110 Q96 122 84 112 Z" fill="#facc15"/>
+    <path d="M122 110 Q134 96 146 106 Q142 120 124 118 Z" fill="#facc15"/>
+    <circle cx="94" cy="108" r="3" fill="#ffffff"/>
+    <circle cx="132" cy="108" r="3" fill="#ffffff"/>
+  </g>
+
+  <!-- Little Crystal Dagger Held Forward (facing LEFT) -->
+  <g stroke="#0f172a" stroke-width="4.5" stroke-linejoin="round">
+    <polygon points="28,162 72,150 76,170" fill="#e2e8f0"/>
+    <polygon points="28,162 72,150 72,160" fill="#38bdf8" opacity="0.65"/>
+    <rect x="68" y="148" width="10" height="26" rx="3" fill="#f59e0b"/>
+    <circle cx="84" cy="166" r="12" fill="#334155"/>
+  </g>
+</svg>

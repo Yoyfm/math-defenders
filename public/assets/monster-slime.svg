@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="iceBody" cx="0.4" cy="0.3" r="0.65">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </radialGradient>
+    <linearGradient id="iceFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a5f3fc"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ice Crystal Flame Crest -->
+  <g stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round">
+    <path d="M108 66 C98 34, 122 18, 134 40 C148 22, 174 36, 162 68 C178 60, 188 78, 170 92 L98 92 Z" fill="url(#iceFlame)"/>
+  </g>
+
+  <!-- Floating Spectral Cape / Lower Body -->
+  <g stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round">
+    <path d="M90 148 L168 148 L182 216 L160 202 L144 224 L126 206 L108 224 L94 204 L74 214 Z" fill="#0284c7"/>
+    <!-- Inner icy rib armor -->
+    <path d="M102 156 L154 156 L148 194 L108 194 Z" fill="#7dd3fc" stroke-width="4"/>
+    <line x1="108" y1="170" x2="148" y2="170" stroke="#0f172a" stroke-width="4"/>
+    <line x1="110" y1="182" x2="146" y2="182" stroke="#0f172a" stroke-width="4"/>
+  </g>
+
+  <!-- Big Chibi Ice-Spirit Head (facing LEFT) -->
+  <path d="M68 112 C68 68, 102 48, 136 52 C172 56, 192 84, 188 118 C184 150, 158 164, 126 164 C90 164, 68 144, 68 112 Z" fill="url(#iceBody)" stroke="#0f172a" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Glossy Crystal Highlight -->
+  <ellipse cx="146" cy="76" rx="22" ry="10" transform="rotate(18 146 76)" fill="#ffffff" opacity="0.5"/>
+  <circle cx="168" cy="92" r="5" fill="#ffffff" opacity="0.5"/>
+
+  <!-- Expressive Mischievous Eyes (facing LEFT) -->
+  <g>
+    <ellipse cx="96" cy="112" rx="15" ry="17" fill="#0f172a"/>
+    <ellipse cx="136" cy="112" rx="16" ry="18" fill="#0f172a"/>
+    <circle cx="93" cy="110" r="8" fill="url(#eyeGlow)"/>
+    <circle cx="133" cy="110" r="8.5" fill="url(#eyeGlow)"/>
+    <circle cx="90" cy="106" r="3" fill="#ffffff"/>
+    <circle cx="130" cy="106" r="3.2" fill="#ffffff"/>
+    <!-- Cute zigzag grin -->
+    <path d="M96 140 L106 135 L116 142 L126 135 L134 140" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Little Floating Ice Hands -->
+  <circle cx="70" cy="166" r="13" fill="#bae6fd" stroke="#0f172a" stroke-width="5"/>
+  <circle cx="182" cy="166" r="13" fill="#7dd3fc" stroke="#0f172a" stroke-width="5"/>
+</svg>
