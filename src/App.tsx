@@ -7,14 +7,17 @@ import { PlayerLane } from './components/PlayerLane';
 import { VictoryScreen } from './components/VictoryScreen';
 import { soundEngine } from './utils/audio';
 
-const DEFAULT_CONFIG: GameConfig = {
-  playerCount: 4,
-  operation: 'add',
-  difficulty: 'easy',
-  mode: 'timer',
-  targetKills: 15,
-  timerSeconds: 120,
-  muted: false,
+const getInitialConfig = (): GameConfig => {
+  const isPhone = typeof window !== 'undefined' && window.innerWidth < 640;
+  return {
+    playerCount: isPhone ? 1 : 4,
+    operation: 'add',
+    difficulty: 'easy',
+    mode: 'timer',
+    targetKills: 15,
+    timerSeconds: 120,
+    muted: false,
+  };
 };
 
 function formatTime(sec: number): string {
@@ -26,9 +29,9 @@ function formatTime(sec: number): string {
 
 export function App() {
   const [screen, setScreen] = useState<ScreenState>('lobby');
-  const [config, setConfig] = useState<GameConfig>(DEFAULT_CONFIG);
+  const [config, setConfig] = useState<GameConfig>(getInitialConfig);
   const [matchId, setMatchId] = useState<number>(0);
-  const [timeLeft, setTimeLeft] = useState<number>(DEFAULT_CONFIG.timerSeconds);
+  const [timeLeft, setTimeLeft] = useState<number>(120);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [victoryReason, setVictoryReason] = useState<string>('Pertempuran Selesai');
   const [finalResults, setFinalResults] = useState<PlayerResult[]>([]);
@@ -174,14 +177,16 @@ export function App() {
   }
 
   const gridColsClass =
-    config.playerCount === 2
-      ? 'grid-cols-2'
+    config.playerCount === 1
+      ? 'grid-cols-1'
+      : config.playerCount === 2
+      ? 'grid-cols-1 grid-rows-2 md:grid-cols-2 md:grid-rows-1 divide-y-[3px] md:divide-y-0 md:divide-x-[3px]'
       : config.playerCount === 3
-      ? 'grid-cols-3'
-      : 'grid-cols-4';
+      ? 'grid-cols-3 divide-x-[3px]'
+      : 'grid-cols-4 divide-x-[3px]';
 
   return (
-    <div className="relative w-full h-full flex flex-col bg-slate-950 overflow-hidden">
+    <div className="relative w-full h-full flex flex-col bg-slate-950 overflow-hidden safe-area-shell">
       {/* Ultra-slim dedicated Top Control Bar (never overlaps player HUDs) */}
       <div className="shrink-0 h-10 px-3 flex items-center justify-between bg-slate-950 border-b border-white/10 z-40">
         <div className="flex items-center gap-2">
@@ -270,8 +275,8 @@ export function App() {
         </div>
       </div>
 
-      {/* Vertical Split-Screen Grid (2, 3, or 4 Columns) */}
-      <div className={`flex-1 min-h-0 w-full grid ${gridColsClass} divide-x-[3px] divide-slate-950/90`}>
+      {/* Vertical Split-Screen Grid (1 Solo, 2, 3, or 4 Columns) */}
+      <div className={`flex-1 min-h-0 w-full grid ${gridColsClass} divide-slate-950/90`}>
         {Array.from({ length: config.playerCount }, (_, idx) => (
           <PlayerLane
             key={`${matchId}-${idx}`}

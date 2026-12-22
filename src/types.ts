@@ -1,7 +1,7 @@
 export type OperationType = 'add' | 'sub' | 'mul' | 'div' | 'mixed';
 export type DifficultyLevel = 'easy' | 'medium' | 'hard';
 export type GameMode = 'endless' | 'timer' | 'target';
-export type PlayerCount = 2 | 3 | 4;
+export type PlayerCount = 1 | 2 | 3 | 4;
 export type ScreenState = 'lobby' | 'playing' | 'victory';
 export type MonsterKind = 'slime' | 'goblin' | 'golem' | 'bat' | 'boss';
 

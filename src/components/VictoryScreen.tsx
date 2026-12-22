@@ -45,15 +45,16 @@ export const VictoryScreen: React.FC<VictoryScreenProps> = ({
     { label: 'JUARA 4', bg: 'from-indigo-500 via-slate-600 to-slate-800', border: 'border-slate-400/60', pct: 'h-[26%]', icon: <Sparkles className="w-6 h-6 xl:w-7 xl:h-7 text-sky-200" /> },
   ];
 
-  // Visual podium ordering for dramatic effect when 3 or 4 players
+  // Visual podium ordering for dramatic effect
   const displayOrder = useMemo(() => {
+    if (ranked.length === 1) return [ranked[0]];
     if (ranked.length === 2) return [ranked[0], ranked[1]];
     if (ranked.length === 3) return [ranked[1], ranked[0], ranked[2]];
     return [ranked[1], ranked[0], ranked[2], ranked[3]];
   }, [ranked]);
 
   return (
-    <div className="relative w-full h-full flex flex-col items-center justify-between overflow-hidden bg-[radial-gradient(ellipse_at_top,_#1e1b4b_0%,_#0b1120_60%,_#050814_100%)] px-6 py-4 gap-3">
+    <div className="relative w-full h-full flex flex-col items-center justify-between overflow-hidden bg-[radial-gradient(ellipse_at_top,_#1e1b4b_0%,_#0b1120_60%,_#050814_100%)] px-4 sm:px-6 py-4 gap-3 safe-area-shell">
       {/* Confetti Layer */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {confetti.map((c) => (

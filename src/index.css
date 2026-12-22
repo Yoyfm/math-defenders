@@ -282,3 +282,32 @@ input.allow-select {
   -webkit-user-select: text !important;
   touch-action: auto !important;
 }
+
+/* Android / Mobile smooth vertical scrolling for Lobby while Smartboard stays locked */
+.lobby-scroll {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.lobby-scroll * {
+  touch-action: pan-y;
+}
+
+@media (min-width: 1024px) {
+  .lobby-scroll {
+    overflow-y: hidden;
+    touch-action: none;
+  }
+  .lobby-scroll * {
+    touch-action: none;
+  }
+}
+
+/* Android notch & gesture bar safe-area helpers */
+.safe-area-shell {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
