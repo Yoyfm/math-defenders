@@ -20,7 +20,7 @@ let cachedBank: SpriteBank | null = null;
 export function getSpriteBank(): SpriteBank {
   if (!cachedBank) {
     cachedBank = {
-      hero: loadImg('assets/hero.svg'),
+      hero: loadImg('assets/hero.png'),
       monsters: {
         slime: loadImg('assets/monster-slime.svg'),
         goblin: loadImg('assets/monster-goblin.svg'),

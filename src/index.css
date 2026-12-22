@@ -311,3 +311,57 @@ input.allow-select {
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 }
+
+/* Victory Podium Chibi Hero Poses */
+@keyframes hero-cheer {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-14px) rotate(5deg) scale(0.96, 1.07);
+  }
+  50% {
+    transform: translateY(0px) rotate(3deg) scale(1.06, 0.94);
+  }
+  75% {
+    transform: translateY(-11px) rotate(-5deg) scale(0.97, 1.05);
+  }
+}
+
+.animate-hero-cheer {
+  animation: hero-cheer 1.05s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+@keyframes hero-sad {
+  0%, 100% {
+    transform: translateY(3px) rotate(-7deg) scale(1, 0.96);
+  }
+  50% {
+    transform: translateY(7px) rotate(-10deg) scale(1.02, 0.92);
+  }
+}
+
+.animate-hero-sad {
+  animation: hero-sad 2.1s ease-in-out infinite;
+}
+
+@keyframes teardrop-fall {
+  0% {
+    transform: translateY(0px) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(18px) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-teardrop {
+  animation: teardrop-fall 1.4s ease-in infinite;
+}

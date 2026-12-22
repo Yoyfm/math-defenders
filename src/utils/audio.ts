@@ -226,33 +226,45 @@ class SoundEngine {
     const now = ctx.currentTime;
     const pitchBoost = Math.min(combo * 35, 220);
 
-    // Laser-like magic bolt
+    // Electric lightning sword zap!
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(640 + pitchBoost, now);
-    osc.frequency.exponentialRampToValueAtTime(1450 + pitchBoost, now + 0.07);
-    osc.frequency.exponentialRampToValueAtTime(360, now + 0.18);
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(1400 + pitchBoost, now);
+    osc.frequency.exponentialRampToValueAtTime(320, now + 0.16);
 
-    gain.gain.setValueAtTime(0.14, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
-    osc.connect(gain);
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(1800, now);
+    bp.Q.value = 1.5;
+
+    gain.gain.setValueAtTime(0.16, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(bp);
+    bp.connect(gain);
     gain.connect(ctx.destination);
     osc.start(now);
-    osc.stop(now + 0.2);
+    osc.stop(now + 0.19);
 
-    // Sparkle overtone
-    const osc2 = ctx.createOscillator();
-    const gain2 = ctx.createGain();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(1040 + pitchBoost, now);
-    osc2.frequency.exponentialRampToValueAtTime(1920 + pitchBoost, now + 0.11);
-    gain2.gain.setValueAtTime(0.06, now);
-    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-    osc2.connect(gain2);
-    gain2.connect(ctx.destination);
-    osc2.start(now);
-    osc2.stop(now + 0.13);
+    // Electric crackle burst
+    const bufSize = Math.floor(ctx.sampleRate * 0.14);
+    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufSize, 1.5);
+    }
+    const crackle = ctx.createBufferSource();
+    crackle.buffer = buffer;
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 2600;
+    const cGain = ctx.createGain();
+    cGain.gain.setValueAtTime(0.11, now);
+    cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+    crackle.connect(hp);
+    hp.connect(cGain);
+    cGain.connect(ctx.destination);
+    crackle.start(now);
   }
 
   public playMonsterExplosion(combo = 1) {

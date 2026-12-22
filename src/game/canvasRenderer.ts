@@ -254,36 +254,39 @@ function drawHeroSprite(
   const cast = state.heroCastAnim;
   const hurt = state.heroHurtAnim;
 
-  const hoverY = Math.sin(t * 4.2) * size * 0.055;
+  // Grounded heroic breathing stance + forward sword-slash lunge!
+  const breathe = Math.sin(t * 3.8);
   const recoilX = -Math.sin(hurt * Math.PI) * size * 0.14;
-  const lungeX = Math.sin(cast * Math.PI) * size * 0.12;
-  const leanAngle = Math.sin(cast * Math.PI) * 0.16 - Math.sin(hurt * Math.PI) * 0.16;
-  const scaleX = 1 + Math.sin(cast * Math.PI) * 0.1 - Math.sin(t * 4.2) * 0.025;
-  const scaleY = 1 - Math.sin(cast * Math.PI) * 0.05 + Math.sin(t * 4.2) * 0.03;
+  const lungeX = Math.sin(cast * Math.PI) * size * 0.16;
+  const leanAngle = Math.sin(cast * Math.PI) * 0.14 - Math.sin(hurt * Math.PI) * 0.16;
+  const scaleX = 1 + Math.sin(cast * Math.PI) * 0.09 - breathe * 0.018;
+  const scaleY = 1 - Math.sin(cast * Math.PI) * 0.04 + breathe * 0.025;
 
-  // Ground shadow
+  // Ground shadow right under boots
   ctx.save();
-  ctx.fillStyle = 'rgba(0,0,0,0.42)';
+  ctx.fillStyle = 'rgba(0,0,0,0.44)';
   ctx.beginPath();
-  ctx.ellipse(x + recoilX + lungeX * 0.5, groundY + size * 0.04, size * 0.34, size * 0.085, 0, 0, Math.PI * 2);
+  ctx.ellipse(x + recoilX + lungeX * 0.6, groundY + size * 0.03, size * 0.36, size * 0.09, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
   ctx.save();
-  ctx.translate(x + recoilX + lungeX, groundY - size * 0.44 + hoverY);
+  // Anchor around boots so breathing scales cleanly upward from ground
+  ctx.translate(x + recoilX + lungeX, groundY + size * 0.02);
   ctx.rotate(leanAngle);
   ctx.scale(scaleX, scaleY);
 
-  // Magic aura ring when casting or combo >= 3
+  // Electric golden-cyan sword aura when slashing or high combo
   if (cast > 0.05 || state.combo >= 3) {
-    const auraR = size * (0.58 + cast * 0.22 + Math.sin(t * 6) * 0.03);
-    const auraGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, auraR);
-    auraGrad.addColorStop(0, theme.heroMagic);
+    const auraR = size * (0.62 + cast * 0.28 + Math.sin(t * 8) * 0.04);
+    const auraGrad = ctx.createRadialGradient(size * 0.25, -size * 0.45, 2, size * 0.25, -size * 0.45, auraR);
+    auraGrad.addColorStop(0, '#fef08a');
+    auraGrad.addColorStop(0.45, theme.heroMagic);
     auraGrad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.globalAlpha = Math.max(cast * 0.72, state.combo >= 3 ? 0.35 : 0);
+    ctx.globalAlpha = Math.max(cast * 0.78, state.combo >= 3 ? 0.32 : 0);
     ctx.fillStyle = auraGrad;
     ctx.beginPath();
-    ctx.arc(0, 0, auraR, 0, Math.PI * 2);
+    ctx.arc(size * 0.25, -size * 0.45, auraR, 0, Math.PI * 2);
     ctx.fill();
     ctx.globalAlpha = 1;
   }
@@ -293,7 +296,7 @@ function drawHeroSprite(
   }
 
   if (img && img.complete && img.naturalWidth > 0) {
-    ctx.drawImage(img, -size / 2, -size / 2, size, size);
+    ctx.drawImage(img, -size * 0.5, -size, size, size);
   }
   ctx.restore();
 }
@@ -445,8 +448,8 @@ export function renderArena(
   const spriteSize = Math.max(58, Math.min(h * 0.39, w * 0.28));
   const heroX = w * 0.16;
 
-  // 3. Hero Sprite
-  drawHeroSprite(ctx, heroX, groundY, spriteSize * 1.05, theme, state);
+  // 3. Hero Sprite (slightly larger so chibi teacher + lightning sword pops!)
+  drawHeroSprite(ctx, heroX, groundY, spriteSize * 1.22, theme, state);
 
   // 4. Monster Queue + Boss (right-to-left draw order)
   const sorted = [...state.monsters].sort((a, b) => b.x - a.x);
@@ -458,32 +461,90 @@ export function renderArena(
     drawMonsterSprite(ctx, w * m.x, groundY, spriteSize, m, state.time, frontAlive?.id === m.id);
   }
 
-  // 5. Glowing Magic Projectile
+  // 5. Blazing Lightning Beam ("Sinar Petir") shooting forward from the sword!
   if (state.projectile && state.projectile.active) {
     const pr = state.projectile;
-    for (let i = 0; i < pr.trail.length; i++) {
-      const tr = pr.trail[i];
-      const alpha = ((i + 1) / pr.trail.length) * 0.7;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = pr.color;
-      ctx.beginPath();
-      ctx.arc(tr.x, tr.y, tr.r * (0.4 + (i / pr.trail.length) * 0.7), 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+    const swordX = heroX + spriteSize * 0.44;
+    const swordY = groundY - spriteSize * 0.52;
+    const headX = pr.x;
+    const headY = pr.y;
+
+    // Build jagged electric lightning points from sword tip to current bolt head
+    const segments = 9;
+    const pts: { x: number; y: number }[] = [{ x: swordX, y: swordY }];
+    const dx = headX - swordX;
+    const dy = headY - swordY;
+    const jitterAmp = Math.min(18, Math.max(8, Math.hypot(dx, dy) * 0.08));
+
+    for (let i = 1; i < segments; i++) {
+      const f = i / segments;
+      const jitter = (Math.random() * 2 - 1) * jitterAmp;
+      pts.push({
+        x: swordX + dx * f,
+        y: swordY + dy * f + jitter,
+      });
     }
-    const pg = ctx.createRadialGradient(pr.x, pr.y, 2, pr.x, pr.y, spriteSize * 0.34);
-    pg.addColorStop(0, '#ffffff');
-    pg.addColorStop(0.35, pr.color);
-    pg.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = pg;
-    ctx.beginPath();
-    ctx.arc(pr.x, pr.y, spriteSize * 0.34, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(pr.x, pr.y, spriteSize * 0.11, 0, Math.PI * 2);
-    ctx.fill();
+    pts.push({ x: headX, y: headY });
+
+    const strokePath = (points: { x: number; y: number }[]) => {
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) {
+        ctx.lineTo(points[i].x, points[i].y);
+      }
+      ctx.stroke();
+    };
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Outer golden-amber lightning glow
+    ctx.strokeStyle = 'rgba(250, 204, 21, 0.55)';
+    ctx.lineWidth = Math.max(12, spriteSize * 0.18);
+    ctx.shadowColor = '#facc15';
+    ctx.shadowBlur = 18;
+    strokePath(pts);
+
+    // Secondary electric cyan branch arc
+    const branchPts = pts.map((p, idx) =>
+      idx === 0 || idx === pts.length - 1
+        ? p
+        : { x: p.x, y: p.y + (Math.random() * 2 - 1) * jitterAmp * 1.15 }
+    );
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+    ctx.lineWidth = Math.max(4, spriteSize * 0.06);
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 12;
+    strokePath(branchPts);
+
+    // Electric bright yellow main bolt
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = Math.max(6, spriteSize * 0.085);
+    strokePath(pts);
+
+    // White-hot core lightning
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = Math.max(2.5, spriteSize * 0.038);
+    ctx.shadowBlur = 6;
+    strokePath(pts);
+
+    // Glowing electric spark orb at sword tip & bolt head
+    for (const [ox, oy, rad] of [
+      [swordX, swordY, spriteSize * 0.24],
+      [headX, headY, spriteSize * 0.34],
+    ] as [number, number, number][]) {
+      const g = ctx.createRadialGradient(ox, oy, 1, ox, oy, rad);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.4, '#fde047');
+      g.addColorStop(0.75, 'rgba(56, 189, 248, 0.65)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(ox, oy, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
   }
 
   // 6. Burst particles
