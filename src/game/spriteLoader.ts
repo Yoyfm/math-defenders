@@ -29,10 +29,10 @@ export function getSpriteBank(): SpriteBank {
         boss: loadImg('assets/monster-boss.png'),     // Final Boss Raja Genderuwo!
       },
       backgrounds: [
-        loadImg('assets/bg-crystal.svg'),
-        loadImg('assets/bg-emerald.svg'),
-        loadImg('assets/bg-twilight.svg'),
-        loadImg('assets/bg-magma.svg'),
+        loadImg('assets/bg-sekolah.jpg'),
+        loadImg('assets/bg-candi.jpg'),
+        loadImg('assets/bg-kamboja.jpg'),
+        loadImg('assets/bg-warung.jpg'),
       ],
     };
   }

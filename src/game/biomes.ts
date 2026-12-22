@@ -3,9 +3,9 @@ import { BiomeTheme } from '../types';
 export const BIOME_THEMES: BiomeTheme[] = [
   {
     id: 0,
-    name: 'Hutan Kristal Biru',
+    name: 'Halaman Sekolah',
     shortName: 'P1',
-    heroName: 'Penyihir Azure',
+    heroName: 'Guru Petir',
     accent: '#38bdf8',
     accentGlow: '#7dd3fc',
     accentDark: '#0369a1',
@@ -36,9 +36,9 @@ export const BIOME_THEMES: BiomeTheme[] = [
   },
   {
     id: 1,
-    name: 'Hutan Rimba Zamrud',
+    name: 'Candi Purba',
     shortName: 'P2',
-    heroName: 'Druid Zamrud',
+    heroName: 'Guru Candi',
     accent: '#34d399',
     accentGlow: '#6ee7b7',
     accentDark: '#047857',
@@ -69,9 +69,9 @@ export const BIOME_THEMES: BiomeTheme[] = [
   },
   {
     id: 2,
-    name: 'Lembah Senja Ungu',
+    name: 'Taman Kamboja',
     shortName: 'P3',
-    heroName: 'Mage Ametis',
+    heroName: 'Guru Kamboja',
     accent: '#c084fc',
     accentGlow: '#e9d5ff',
     accentDark: '#7e22ce',
@@ -102,9 +102,9 @@ export const BIOME_THEMES: BiomeTheme[] = [
   },
   {
     id: 3,
-    name: 'Gunung Api Magma',
+    name: 'Warung Desa',
     shortName: 'P4',
-    heroName: 'Kesatria Ignis',
+    heroName: 'Guru Desa',
     accent: '#fb923c',
     accentGlow: '#fed7aa',
     accentDark: '#c2410c',
