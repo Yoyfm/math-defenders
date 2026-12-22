@@ -692,7 +692,9 @@ export const PlayerLane: React.FC<PlayerLaneProps> = ({
 
       {/* BOTTOM 55%: Gold Question Box + Green/Red Flash Answer Bar + 3x4 Tactile Numpad */}
       <div
-        className="flex-1 flex flex-col justify-between p-2.5 xl:p-3 gap-2 min-h-0"
+        className={`flex-1 flex flex-col justify-between p-2.5 xl:p-3 gap-2 min-h-0 w-full ${
+          playerCount === 1 ? 'max-w-[560px] mx-auto' : ''
+        }`}
         style={{ height: '55%' }}
       >
         <div className="flex flex-col gap-1.5 shrink-0">
