@@ -38,6 +38,8 @@ export function App() {
 
   const statsMapRef = useRef<Map<number, PlayerResult>>(new Map());
   const gameOverTriggeredRef = useRef<boolean>(false);
+  const activeBossesRef = useRef<Set<number>>(new Set());
+  const [hasActiveBoss, setHasActiveBoss] = useState<boolean>(false);
 
   // Sync fullscreen status
   useEffect(() => {
@@ -102,11 +104,33 @@ export function App() {
 
   const startGame = useCallback(() => {
     statsMapRef.current.clear();
+    activeBossesRef.current.clear();
+    setHasActiveBoss(false);
     gameOverTriggeredRef.current = false;
     setTimeLeft(config.timerSeconds);
     setMatchId((m) => m + 1);
     setScreen('playing');
   }, [config.timerSeconds]);
+
+  const handleBossStateChange = useCallback((playerId: number, active: boolean) => {
+    if (active) {
+      activeBossesRef.current.add(playerId);
+    } else {
+      activeBossesRef.current.delete(playerId);
+    }
+    setHasActiveBoss(activeBossesRef.current.size > 0);
+  }, []);
+
+  // Dynamically switch BGM: Lobby -> Battle -> High-Adrenaline Boss -> Off on Victory
+  useEffect(() => {
+    if (screen === 'lobby') {
+      soundEngine.setBgmTrack('lobby');
+    } else if (screen === 'playing') {
+      soundEngine.setBgmTrack(hasActiveBoss ? 'boss' : 'battle');
+    } else {
+      soundEngine.setBgmTrack('none');
+    }
+  }, [hasActiveBoss, screen]);
 
   const handleStatsChange = useCallback(
     (playerId: number, stats: PlayerResult) => {
@@ -287,6 +311,7 @@ export function App() {
             playerCount={config.playerCount}
             onStatsChange={handleStatsChange}
             onTargetReached={handleTargetReached}
+            onBossStateChange={handleBossStateChange}
           />
         ))}
       </div>

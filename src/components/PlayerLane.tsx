@@ -22,6 +22,7 @@ interface PlayerLaneProps {
   playerCount: number;
   onStatsChange: (playerId: number, stats: PlayerResult) => void;
   onTargetReached: (playerId: number) => void;
+  onBossStateChange: (playerId: number, active: boolean) => void;
 }
 
 const MAX_HP = 3;
@@ -38,6 +39,7 @@ export const PlayerLane: React.FC<PlayerLaneProps> = ({
   playerCount,
   onStatsChange,
   onTargetReached,
+  onBossStateChange,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const arenaContainerRef = useRef<HTMLDivElement | null>(null);
@@ -122,6 +124,14 @@ export const PlayerLane: React.FC<PlayerLaneProps> = ({
   useEffect(() => {
     emitStats();
   }, [emitStats]);
+
+  // Notify parent whenever Boss active state changes so BGM shifts into Adrenaline Boss Mode!
+  useEffect(() => {
+    onBossStateChange(playerId, bossActive);
+    return () => {
+      onBossStateChange(playerId, false);
+    };
+  }, [bossActive, onBossStateChange, playerId]);
 
   // Spawn Final Boss Wave!
   const triggerBossWave = useCallback((state: ArenaRenderState) => {
